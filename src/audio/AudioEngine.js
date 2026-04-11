@@ -100,8 +100,8 @@ export class AudioEngine {
 
     // Fade in, sustain, fade out
     gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(0.12, t + duration * 0.2);
-    gain.gain.linearRampToValueAtTime(0.12, t + duration * 0.7);
+    gain.gain.linearRampToValueAtTime(0.06, t + duration * 0.2);
+    gain.gain.linearRampToValueAtTime(0.06, t + duration * 0.7);
     gain.gain.linearRampToValueAtTime(0, t + duration);
 
     // Add a second harmonic for richness
@@ -111,8 +111,8 @@ export class AudioEngine {
     osc2.frequency.setValueAtTime(4000, t);
     osc2.frequency.linearRampToValueAtTime(16000, t + duration);
     gain2.gain.setValueAtTime(0, t);
-    gain2.gain.linearRampToValueAtTime(0.05, t + duration * 0.3);
-    gain2.gain.linearRampToValueAtTime(0.05, t + duration * 0.6);
+    gain2.gain.linearRampToValueAtTime(0.025, t + duration * 0.3);
+    gain2.gain.linearRampToValueAtTime(0.025, t + duration * 0.6);
     gain2.gain.linearRampToValueAtTime(0, t + duration);
 
     osc.connect(gain);
@@ -144,7 +144,7 @@ export class AudioEngine {
     osc2.frequency.setValueAtTime(90, t);
     osc2.frequency.exponentialRampToValueAtTime(25, t + 0.15);
 
-    gain.gain.setValueAtTime(0.25, t); // Reduced from 0.5
+    gain.gain.setValueAtTime(0.25, t);
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
 
     osc1.connect(gain);
@@ -157,9 +157,6 @@ export class AudioEngine {
     osc2.stop(t + 0.25);
 
     // Add a metallic noise layer
-    this.playNoiseBurst(0.15, 0.1); // Reduced from 0.3
-  }
-}
-    this.playNoiseBurst(0.3, 0.1);
+    this.playNoiseBurst(0.15, 0.1);
   }
 }
