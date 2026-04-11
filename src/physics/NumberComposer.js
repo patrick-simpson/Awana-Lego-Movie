@@ -88,12 +88,14 @@ export class NumberComposer {
         const y = this.originY + row * this.brickSize + this.brickSize / 2;
 
         const body = Matter.Bodies.rectangle(x, y, this.brickSize * 0.92, this.brickSize * 0.92, {
-          isStatic: true,
           restitution: phaseConfig.restitution,
           friction: 0.8,
           density: 0.001,
           label: 'brick',
         });
+        
+        // Cache the correctly computed mass/inertia before making it static
+        Matter.Body.setStatic(body, true);
 
         body.plugin = {
           brickColor: palette[Math.floor(Math.random() * palette.length)],
