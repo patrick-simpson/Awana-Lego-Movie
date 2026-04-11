@@ -29,6 +29,10 @@ export class App {
     this.audio = new AudioEngine();
     this.crt = new CRTTransition(this.canvas, this.ctx, this.videoEl, this.audio);
 
+    // Lightweight Master Builder Particle System
+    this.particles = [];
+    this.maxParticles = 40;
+
     // Frame tracking
     this.lastFrame = null;
     this.frameCount = 0;
@@ -39,9 +43,13 @@ export class App {
     // Player controls timeout
     this.controlsTimeout = null;
 
-    // Bind and listen for resize
+    // Bind methods
+    this.loop = this.loop.bind(this);
+    this.resize = this.resize.bind(this);
+
+    // Initial resize
     this.resize();
-    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('resize', this.resize);
 
     // Show debug overlay if enabled
     if (this.debug && this.debugOverlay) {
@@ -63,6 +71,7 @@ export class App {
   }
 
   resize() {
+    if (!this.canvas) return;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
     this.physics.resize(this.canvas.width, this.canvas.height);
@@ -71,7 +80,6 @@ export class App {
     // If already running, re-render current time to reposition bricks
     if (this.started && this.phaseManager.phase !== PHASES.FINALE && this.phaseManager.phase !== PHASES.PLAYING) {
       const config = this.phaseManager.getPhaseConfig();
-      // Force full re-render by clearing current time
       this.composer.clear();
       this.composer.setTime(this.phaseManager.getTimeString(), config);
     }
@@ -79,6 +87,13 @@ export class App {
 
   start() {
     if (this.started) return;
+    
+    // Safety check for critical elements
+    if (!this.canvas || !this.ctx || !this.startScreen) {
+      console.error('App: Missing critical DOM elements');
+      return;
+    }
+
     this.started = true;
 
     // Hide start screen
@@ -87,9 +102,12 @@ export class App {
     // Request fullscreen
     try {
       const el = document.documentElement;
-      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-    } catch (e) { /* fullscreen not critical */ }
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(e => console.warn('Fullscreen denied', e));
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch (e) { /* non-critical */ }
 
     // Unlock audio
     this.audio.unlock();
@@ -99,23 +117,23 @@ export class App {
 
     // Set initial time display
     const config = this.phaseManager.getPhaseConfig();
-    this.composer.setTime(this.phaseManager.getTimeString(), config);
+    const timeStr = this.phaseManager.getTimeString();
+    this.composer.setTime(timeStr, config);
 
     // Apply initial physics config
     this.physics.setGravity(config.gravity.x, config.gravity.y);
 
     // Start the render loop
-    requestAnimationFrame((t) => this.loop(t));
+    requestAnimationFrame(this.loop);
   }
 
   loop(now) {
-    // Stop loop if video is playing
     if (this.phaseManager.phase === PHASES.PLAYING) return;
 
     if (this.lastFrame === null) {
       this.lastFrame = now;
       this.fpsTime = now;
-      requestAnimationFrame((t) => this.loop(t));
+      requestAnimationFrame(this.loop);
       return;
     }
 
@@ -133,10 +151,8 @@ export class App {
     // === FINALE MODE ===
     if (this.phaseManager.phase === PHASES.FINALE) {
       if (!this.crt.running && !this.crt.done) {
-        // Snapshot bricks and start CRT transition
         const allBricks = this.composer.getAllBricks();
         this.crt.begin(allBricks, this.composer.brickSize);
-        // Clear physics world
         this.composer.clear();
       }
 
@@ -146,52 +162,39 @@ export class App {
 
       if (this.crt.done) {
         this.phaseManager.phase = PHASES.PLAYING;
-        return; // Stop the loop
+        return;
       }
 
-      requestAnimationFrame((t) => this.loop(t));
+      requestAnimationFrame(this.loop);
       return;
     }
 
     // === COUNTDOWN MODE ===
-
-    // Update physics
     this.physics.update(delta);
 
-    // Update phase manager (check for tick, phase change)
     const { ticked, phaseChanged, minuteChanged } = this.phaseManager.update(now);
 
-    // Handle phase change — reconfigure physics
     if (phaseChanged && this.phaseManager.phase !== PHASES.FINALE) {
       const config = this.phaseManager.getPhaseConfig();
       this.physics.setGravity(config.gravity.x, config.gravity.y);
-
-      if (config.wallsActive) {
-        this.physics.addSideWalls();
-      } else {
-        this.physics.removeSideWalls();
-      }
+      if (config.wallsActive) this.physics.addSideWalls();
+      else this.physics.removeSideWalls();
     }
 
-    // Handle FINALE transition
     if (this.phaseManager.phase === PHASES.FINALE) {
-      requestAnimationFrame((t) => this.loop(t));
+      requestAnimationFrame(this.loop);
       return;
     }
 
-    // Handle second tick — update digits + audio
     if (ticked) {
       const config = this.phaseManager.getPhaseConfig();
       const timeStr = this.phaseManager.getTimeString();
       this.composer.setTime(timeStr, config);
 
-      // Audio triggers
       if (config.soundOnTick === 'second') {
-        // Only play snap during the final 10 seconds
         if (this.phaseManager.remainingSeconds <= 10) {
           this.audio.playSnap();
         }
-        // Always emit Master Builder sparks in Phase 3
         if (this.phaseManager.phase === PHASES.PHASE_3) {
           this.emitSparks();
         }
@@ -200,16 +203,20 @@ export class App {
       }
     }
 
-    // Garbage collection
     this.gc.update(now, this.composer.fallingBricks, this.canvas.width, this.canvas.height);
 
-    // === RENDER ===
-    this.render(now);
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.04;
+      if (p.life <= 0) this.particles.splice(i, 1);
+    }
 
-    // Debug overlay
+    this.render(now);
     if (this.debug) this.updateDebug();
 
-    requestAnimationFrame((t) => this.loop(t));
+    requestAnimationFrame(this.loop);
   }
 
   render(now) {
@@ -218,23 +225,19 @@ export class App {
     const h = this.canvas.height;
     const config = this.phaseManager.getPhaseConfig();
 
-    // Background
     ctx.fillStyle = this.phaseManager.getBackgroundColor();
     ctx.fillRect(0, 0, w, h);
 
-    // Draw active digit bricks (static)
     const activeBricks = this.composer.getActiveBricks();
     this.renderer.drawAll(ctx, activeBricks, this.composer.brickSize, config.glowIntensity);
-
-    // Draw falling bricks
     this.renderer.drawAll(ctx, this.composer.fallingBricks, this.composer.brickSize, config.glowIntensity);
 
-    // Draw Master Builder Sparks
     this.drawParticles(ctx);
   }
 
   drawParticles(ctx) {
     for (const p of this.particles) {
+      ctx.save();
       ctx.globalAlpha = p.life;
       ctx.strokeStyle = p.color;
       ctx.lineWidth = 3;
@@ -242,12 +245,12 @@ export class App {
       ctx.moveTo(p.x, p.y);
       ctx.lineTo(p.x - p.vx * 2, p.y - p.vy * 2);
       ctx.stroke();
+      ctx.restore();
     }
-    ctx.globalAlpha = 1.0;
   }
 
   emitSparks() {
-    const colors = ['#00FFFF', '#FFD700', '#FFFFFF']; // Cyan, Gold, White
+    const colors = ['#00FFFF', '#FFD700', '#FFFFFF'];
     const centerX = this.canvas.width / 2;
     const centerY = this.canvas.height / 2;
 

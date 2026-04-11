@@ -1,4 +1,4 @@
-import * as Matter from 'matter-js';
+import Matter from 'matter-js';
 import { CAT_WALL } from '../constants.js';
 
 // Manages the Matter.js engine, walls, and gravity
