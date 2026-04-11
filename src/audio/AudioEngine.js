@@ -32,7 +32,7 @@ export class AudioEngine {
     osc.frequency.setValueAtTime(1200, t);
     osc.frequency.exponentialRampToValueAtTime(300, t + 0.05);
 
-    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.setValueAtTime(0.05, t); // Whisper quiet
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
 
     osc.connect(gain);
@@ -53,7 +53,7 @@ export class AudioEngine {
     osc.frequency.setValueAtTime(3000, t);
     osc.frequency.exponentialRampToValueAtTime(100, t + 0.03);
 
-    gain.gain.setValueAtTime(0.35, t);
+    gain.gain.setValueAtTime(0.02, t); // Whisper quiet
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
 
     osc.connect(gain);
@@ -62,7 +62,7 @@ export class AudioEngine {
     osc.stop(t + 0.08);
 
     // Add a noise burst layer for texture
-    this.playNoiseBurst(0.15, 0.06);
+    this.playNoiseBurst(0.01, 0.06); // Whisper quiet
   }
 
   // Short white noise burst for impact texture
@@ -100,8 +100,8 @@ export class AudioEngine {
 
     // Fade in, sustain, fade out
     gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(0.06, t + duration * 0.2);
-    gain.gain.linearRampToValueAtTime(0.06, t + duration * 0.7);
+    gain.gain.linearRampToValueAtTime(0.01, t + duration * 0.2); // Extremely quiet
+    gain.gain.linearRampToValueAtTime(0.01, t + duration * 0.7); 
     gain.gain.linearRampToValueAtTime(0, t + duration);
 
     // Add a second harmonic for richness
@@ -111,8 +111,8 @@ export class AudioEngine {
     osc2.frequency.setValueAtTime(4000, t);
     osc2.frequency.linearRampToValueAtTime(16000, t + duration);
     gain2.gain.setValueAtTime(0, t);
-    gain2.gain.linearRampToValueAtTime(0.025, t + duration * 0.3);
-    gain2.gain.linearRampToValueAtTime(0.025, t + duration * 0.6);
+    gain2.gain.linearRampToValueAtTime(0.005, t + duration * 0.3);
+    gain2.gain.linearRampToValueAtTime(0.005, t + duration * 0.6);
     gain2.gain.linearRampToValueAtTime(0, t + duration);
 
     osc.connect(gain);
@@ -144,7 +144,7 @@ export class AudioEngine {
     osc2.frequency.setValueAtTime(90, t);
     osc2.frequency.exponentialRampToValueAtTime(25, t + 0.15);
 
-    gain.gain.setValueAtTime(0.1, t); // Reduced from 0.25
+    gain.gain.setValueAtTime(0.02, t); // Extremely quiet
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
 
     osc1.connect(gain);
@@ -157,26 +157,6 @@ export class AudioEngine {
     osc2.stop(t + 0.25);
 
     // Add a metallic noise layer
-    this.playNoiseMaster(0.08, 0.1); // Using custom master for lower volume
-  }
-
-  // Simplified master noise for clack
-  playNoiseMaster(volume, duration) {
-    if (!this.ctx) return;
-    const sampleRate = this.ctx.sampleRate;
-    const bufferSize = Math.floor(sampleRate * duration);
-    const buffer = this.ctx.createBuffer(1, bufferSize, sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 3);
-    }
-    const source = this.ctx.createBufferSource();
-    source.buffer = buffer;
-    const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(volume, this.ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
-    source.connect(gain);
-    gain.connect(this.ctx.destination);
-    source.start();
+    this.playNoiseBurst(0.03, 0.1); // Extremely quiet
   }
 }
