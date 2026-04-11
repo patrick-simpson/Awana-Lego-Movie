@@ -81,4 +81,25 @@ export class PhaseManager {
   getBackgroundColor() {
     return '#000000';
   }
+
+  // Debug skip: jump to 10m, then 1m
+  skip() {
+    if (this.phase === PHASES.WAITING || this.phase === PHASES.FINALE || this.phase === PHASES.PLAYING) return;
+    
+    // Thresholds: Jump to just above Phase 2 (10:01) then just above Phase 3 (1:01)
+    if (this.remainingSeconds > 601) {
+      const target = 601;
+      const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
+      this.startTime = performance.now() - elapsedMs;
+    } else if (this.remainingSeconds > 61) {
+      const target = 61;
+      const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
+      this.startTime = performance.now() - elapsedMs;
+    } else {
+      // Final skip: jump to 1 second
+      const target = 1;
+      const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
+      this.startTime = performance.now() - elapsedMs;
+    }
+  }
 }

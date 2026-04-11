@@ -17,3 +17,11 @@ startBtn.addEventListener('click', () => {
   clicked = true;
   app.start();
 });
+
+// Wire up skip button
+const skipBtn = document.getElementById('skip-btn');
+skipBtn.addEventListener('click', () => {
+  if (app.started) {
+    app.phaseManager.skip();
+  }
+});

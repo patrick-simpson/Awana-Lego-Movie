@@ -102,3 +102,23 @@ html, body {
   white-space: pre;
   display: none;
 }
+
+/* Hidden skip button for testing */
+#skip-btn {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 100;
+  transition: background 0.2s;
+}
+
+#skip-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
