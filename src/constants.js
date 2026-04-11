@@ -33,7 +33,7 @@ export const CAT_FALLING = 0x0002;
 export const CAT_WALL = 0x0004;
 
 // Physics garbage collection
-export const MAX_FALLING_BRICKS = 120;
+export const MAX_FALLING_BRICKS = 800;
 export const GC_INTERVAL_MS = 200;
 export const GC_MARGIN_PX = 200;
 export const SLEEP_REMOVAL_AGE_MS = 5000;
