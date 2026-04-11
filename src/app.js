@@ -191,6 +191,10 @@ export class App {
         if (this.phaseManager.remainingSeconds <= 10) {
           this.audio.playSnap();
         }
+        // Always emit Master Builder sparks in Phase 3
+        if (this.phaseManager.phase === PHASES.PHASE_3) {
+          this.emitSparks();
+        }
       } else if (config.soundOnTick === 'minute' && minuteChanged) {
         this.audio.playClick();
       }
