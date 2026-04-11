@@ -42,6 +42,22 @@ export class NumberComposer {
         if (this.digitBricks[i]) {
           for (const brick of this.digitBricks[i]) {
             Matter.Body.setStatic(brick, false);
+            brick.isSleeping = false; // Force wake up
+            
+            // "Push forward" effect: 
+            // 1. Move them slightly away from the plane of new bricks
+            Matter.Body.translate(brick, { 
+              x: (Math.random() - 0.5) * 10, 
+              y: (Math.random() - 0.5) * 10 
+            });
+
+            // 2. Apply an initial outward "pop" force so they clear the new bricks
+            const forceMagnitude = 0.005 * brick.mass;
+            Matter.Body.applyForce(brick, brick.position, {
+              x: (Math.random() - 0.5) * forceMagnitude,
+              y: -forceMagnitude * 0.2 // Slight upward pop
+            });
+
             this.applyDestructionForce(brick, phaseConfig);
             // Update restitution for current phase
             brick.restitution = phaseConfig.restitution;
