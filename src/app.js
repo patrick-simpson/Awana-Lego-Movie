@@ -36,6 +36,9 @@ export class App {
     this.fps = 0;
     this.started = false;
 
+    // Player controls timeout
+    this.controlsTimeout = null;
+
     // Bind and listen for resize
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -43,6 +46,19 @@ export class App {
     // Show debug overlay if enabled
     if (this.debug && this.debugOverlay) {
       this.debugOverlay.style.display = 'block';
+    }
+
+    // Handle mouse movement for player controls
+    window.addEventListener('mousemove', () => this.handleMouseMove());
+  }
+
+  handleMouseMove() {
+    if (this.phaseManager.phase === PHASES.PLAYING) {
+      this.videoEl.controls = true;
+      if (this.controlsTimeout) clearTimeout(this.controlsTimeout);
+      this.controlsTimeout = setTimeout(() => {
+        this.videoEl.controls = false;
+      }, 3000);
     }
   }
 

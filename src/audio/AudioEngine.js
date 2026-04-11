@@ -144,7 +144,7 @@ export class AudioEngine {
     osc2.frequency.setValueAtTime(90, t);
     osc2.frequency.exponentialRampToValueAtTime(25, t + 0.15);
 
-    gain.gain.setValueAtTime(0.5, t);
+    gain.gain.setValueAtTime(0.25, t); // Reduced from 0.5
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
 
     osc1.connect(gain);
@@ -157,6 +157,9 @@ export class AudioEngine {
     osc2.stop(t + 0.25);
 
     // Add a metallic noise layer
+    this.playNoiseBurst(0.15, 0.1); // Reduced from 0.3
+  }
+}
     this.playNoiseBurst(0.3, 0.1);
   }
 }

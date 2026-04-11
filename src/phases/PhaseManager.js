@@ -88,24 +88,23 @@ export class PhaseManager {
     return '#000000';
   }
 
-  // Debug skip: jump to 10m, then 1m
+  // Debug skip: jump to 10m, then 1m, then 10s
   skip() {
     if (this.phase === PHASES.WAITING || this.phase === PHASES.FINALE || this.phase === PHASES.PLAYING) return;
     
-    // Thresholds: Jump to just above Phase 2 (10:01) then just above Phase 3 (1:01)
+    // Thresholds: 10:01, 1:01, 0:11, 0:01
+    let target = 0;
     if (this.remainingSeconds > 601) {
-      const target = 601;
-      const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
-      this.startTime = performance.now() - elapsedMs;
+      target = 601;
     } else if (this.remainingSeconds > 61) {
-      const target = 61;
-      const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
-      this.startTime = performance.now() - elapsedMs;
+      target = 61;
+    } else if (this.remainingSeconds > 11) {
+      target = 11;
     } else {
-      // Final skip: jump to 1 second
-      const target = 1;
-      const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
-      this.startTime = performance.now() - elapsedMs;
+      target = 1;
     }
+
+    const elapsedMs = (this.totalSeconds - target) * 1000 / this.speedMultiplier;
+    this.startTime = performance.now() - elapsedMs;
   }
 }
