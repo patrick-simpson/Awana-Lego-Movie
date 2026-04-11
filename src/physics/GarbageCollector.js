@@ -22,10 +22,8 @@ export class GarbageCollector {
         pos.x < -GC_MARGIN_PX ||
         pos.x > canvasWidth + GC_MARGIN_PX
       );
-      const settled = brick.plugin.releaseTime !== undefined &&
-        (now - brick.plugin.releaseTime) > SLEEP_REMOVAL_AGE_MS &&
-        brick.speed < 0.5;
-      if (offScreen || settled) {
+      
+      if (offScreen) {
         this.physicsWorld.removeBody(brick);
         fallingBricks.splice(i, 1);
       }

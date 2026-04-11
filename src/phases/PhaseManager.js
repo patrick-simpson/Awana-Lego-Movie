@@ -79,22 +79,6 @@ export class PhaseManager {
 
   // Compute the background color for the current phase/time
   getBackgroundColor() {
-    switch (this.phase) {
-      case PHASES.PHASE_1:
-        return `rgb(${PHASE_1_BG.r},${PHASE_1_BG.g},${PHASE_1_BG.b})`;
-
-      case PHASES.PHASE_2: {
-        // Interpolate from phase 1 color to black over the 9-minute phase 2 duration
-        const progress = 1 - ((this.remainingSeconds - PHASE_3_START) / (PHASE_2_START - PHASE_3_START));
-        return lerpColor(PHASE_1_BG, PHASE_2_BG_END, progress);
-      }
-
-      case PHASES.PHASE_3:
-      case PHASES.FINALE:
-        return '#000000';
-
-      default:
-        return `rgb(${PHASE_1_BG.r},${PHASE_1_BG.g},${PHASE_1_BG.b})`;
-    }
+    return '#000000';
   }
 }
