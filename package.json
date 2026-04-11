@@ -1,0 +1,17 @@
+{
+  "name": "awana-lego-movie",
+  "version": "1.0.0",
+  "description": "Cinematic 30-minute countdown timer with physics-powered Lego bricks and CRT transition to video",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview --open"
+  },
+  "dependencies": {
+    "matter-js": "^0.20.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.2"
+  }
+}

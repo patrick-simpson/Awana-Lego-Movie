@@ -1,0 +1,4 @@
+node_modules/
+dist/
+public/movie.mp4
+.DS_Store
