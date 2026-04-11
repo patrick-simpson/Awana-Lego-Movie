@@ -42,10 +42,10 @@ export class NumberComposer {
         if (this.digitBricks[i]) {
           for (const brick of this.digitBricks[i]) {
             Matter.Body.setStatic(brick, false);
-            brick.isSleeping = false;
             this.applyDestructionForce(brick, phaseConfig);
             // Update restitution for current phase
             brick.restitution = phaseConfig.restitution;
+            brick.plugin.releaseTime = performance.now();
             this.fallingBricks.push(brick);
           }
         }
