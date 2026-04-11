@@ -27,6 +27,11 @@ export const GLOW_COLORS = [
   '#CC33FF', // Purple
 ];
 
+// Physics collision categories
+export const CAT_STATIC = 0x0001;
+export const CAT_FALLING = 0x0002;
+export const CAT_WALL = 0x0004;
+
 // Physics garbage collection
 export const MAX_FALLING_BRICKS = 120;
 export const GC_INTERVAL_MS = 200;

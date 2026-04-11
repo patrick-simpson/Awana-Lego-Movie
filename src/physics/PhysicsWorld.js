@@ -1,4 +1,5 @@
 import * as Matter from 'matter-js';
+import { CAT_WALL } from '../constants.js';
 
 // Manages the Matter.js engine, walls, and gravity
 export class PhysicsWorld {
@@ -25,25 +26,30 @@ export class PhysicsWorld {
     this.width = width;
     this.height = height;
 
+    const wallOptions = { 
+      isStatic: true, 
+      collisionFilter: { category: CAT_WALL } 
+    };
+
     // Always create the bottom wall
     this.walls.bottom = Matter.Bodies.rectangle(
       width / 2, height + 50, width * 2, 100,
-      { isStatic: true, label: 'wall-bottom' }
+      { ...wallOptions, label: 'wall-bottom' }
     );
     Matter.Composite.add(this.engine.world, this.walls.bottom);
 
     // Create side and top walls (initially not added to world)
     this.walls.left = Matter.Bodies.rectangle(
       -50, height / 2, 100, height * 2,
-      { isStatic: true, label: 'wall-left' }
+      { ...wallOptions, label: 'wall-left' }
     );
     this.walls.right = Matter.Bodies.rectangle(
       width + 50, height / 2, 100, height * 2,
-      { isStatic: true, label: 'wall-right' }
+      { ...wallOptions, label: 'wall-right' }
     );
     this.walls.top = Matter.Bodies.rectangle(
       width / 2, -50, width * 2, 100,
-      { isStatic: true, label: 'wall-top' }
+      { ...wallOptions, label: 'wall-top' }
     );
 
     if (this.sideWallsActive) {

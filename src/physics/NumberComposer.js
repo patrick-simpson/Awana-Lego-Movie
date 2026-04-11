@@ -1,6 +1,6 @@
 import * as Matter from 'matter-js';
 import { getDigitGrid, getCharWidth, computeLayoutWidth, getCharColumnOffset, DIGIT_HEIGHT } from '../digits.js';
-import { BRICK_COLORS, GLOW_COLORS } from '../constants.js';
+import { BRICK_COLORS, GLOW_COLORS, CAT_STATIC, CAT_FALLING, CAT_WALL } from '../constants.js';
 
 // Manages digit brick formations: creates static bricks for the current
 // time display and releases them as dynamic bodies when digits change.
@@ -49,14 +49,21 @@ export class NumberComposer {
             //    to immediately clear the static number's collision space.
             Matter.Body.translate(brick, { 
               x: (Math.random() - 0.5) * 5, 
-              y: this.brickSize * 1.5 // Move down significantly to clear path
+              y: this.brickSize * 2.5 // Push down even more
             });
 
-            // 2. Apply a cleaner outward force
-            const forceMagnitude = 0.002 * brick.mass;
+            // 2. Change collision filter so they IGNORE the static number
+            //    but still hit each other and the walls.
+            brick.collisionFilter = {
+              category: CAT_FALLING,
+              mask: CAT_FALLING | CAT_WALL
+            };
+
+            // 3. Apply a cleaner downward force
+            const forceMagnitude = 0.004 * brick.mass;
             Matter.Body.applyForce(brick, brick.position, {
               x: (Math.random() - 0.5) * forceMagnitude,
-              y: forceMagnitude 
+              y: forceMagnitude * 2 
             });
 
             this.applyDestructionForce(brick, phaseConfig);
@@ -109,6 +116,10 @@ export class NumberComposer {
           friction: 0.8,
           density: 0.001,
           label: 'brick',
+          collisionFilter: {
+            category: CAT_STATIC,
+            mask: CAT_STATIC | CAT_FALLING | CAT_WALL
+          }
         });
         
         // Cache the correctly computed mass/inertia before making it static
