@@ -55,10 +55,10 @@ fi
 
 echo ""
 echo "Starting the countdown app..."
-echo "Your browser will open automatically."
+echo "Your browser should open automatically."
 echo ""
 echo "To stop the server, close this window or press Ctrl+C."
 echo "============================================"
 echo ""
 
-npx vite --open
+npm run dev

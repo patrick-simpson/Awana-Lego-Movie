@@ -1,6 +1,6 @@
 #!/bin/bash
-# Awana Lego Movie Countdown - macOS Launcher
-# Double-click this file in Finder to launch
+# Awana Lego Movie Countdown - Mac Launcher
+# Double-click this file or run: ./START-MAC.command
 
 # cd to the directory where this script lives
 cd "$(dirname "$0")"
@@ -51,10 +51,10 @@ fi
 
 echo ""
 echo "Starting the countdown app..."
-echo "Your browser will open automatically."
+echo "Your browser should open automatically."
 echo ""
 echo "To stop the server, close this window or press Ctrl+C."
 echo "============================================"
 echo ""
 
-npx vite --open
+npm run dev
