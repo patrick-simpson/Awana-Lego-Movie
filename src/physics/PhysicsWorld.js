@@ -8,10 +8,10 @@ export class PhysicsWorld {
     this.engine.enableSleeping = false;
     this.engine.gravity.y = 1.5;
     
-    // Performance optimizations for high body counts
-    this.engine.positionIterations = 6;
-    this.engine.velocityIterations = 6;
-    this.engine.constraintIterations = 2;
+    // Performance optimizations: keep iterations low for high-speed Phase 3
+    this.engine.positionIterations = 2;
+    this.engine.velocityIterations = 2;
+    this.engine.constraintIterations = 1;
 
     this.walls = {};
     this.sideWallsActive = false;
@@ -30,14 +30,13 @@ export class PhysicsWorld {
       isStatic: true, 
       collisionFilter: { 
         category: CAT_WALL,
-        mask: 0xFFFFFFFF // Collide with everything
+        mask: 0xFFFFFFFF 
       } 
     };
 
-    // Create the bottom wall slightly ABOVE the actual bottom edge
-    // so the bricks land and are clearly visible.
+    // Move floor down so bricks fall off-screen faster
     this.walls.bottom = Matter.Bodies.rectangle(
-      width / 2, height + 30, width * 2, 100,
+      width / 2, height + 100, width * 2, 100,
       { ...wallOptions, label: 'wall-bottom' }
     );
     Matter.Composite.add(this.engine.world, this.walls.bottom);
