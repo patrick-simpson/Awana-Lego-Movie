@@ -36,7 +36,7 @@ export class PhysicsWorld {
 
     // Move floor down so bricks fall off-screen faster
     this.walls.bottom = Matter.Bodies.rectangle(
-      width / 2, height + 100, width * 2, 100,
+      width / 2, height + 300, width * 2, 100,
       { ...wallOptions, label: 'wall-bottom' }
     );
     Matter.Composite.add(this.engine.world, this.walls.bottom);

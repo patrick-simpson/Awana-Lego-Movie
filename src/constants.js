@@ -35,7 +35,7 @@ export const CAT_WALL = 0x0004;
 // Physics garbage collection
 export const MAX_FALLING_BRICKS = 60;
 export const GC_INTERVAL_MS = 100;
-export const GC_MARGIN_PX = 100;
+export const GC_MARGIN_PX = 300;
 export const SLEEP_REMOVAL_AGE_MS = 2000;
 
 // Phase states
