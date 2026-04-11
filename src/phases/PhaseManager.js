@@ -65,6 +65,12 @@ export class PhaseManager {
   getTimeString() {
     const m = Math.floor(this.remainingSeconds / 60);
     const s = this.remainingSeconds % 60;
+    
+    // In Phase 3, if we are under 1 minute, only show seconds
+    if (this.phase === PHASES.PHASE_3 && m === 0) {
+      return String(s).padStart(2, '0');
+    }
+    
     return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 

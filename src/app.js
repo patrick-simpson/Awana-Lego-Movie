@@ -159,6 +159,7 @@ export class App {
 
     // Handle FINALE transition
     if (this.phaseManager.phase === PHASES.FINALE) {
+      requestAnimationFrame((t) => this.loop(t));
       return;
     }
 
@@ -170,7 +171,10 @@ export class App {
 
       // Audio triggers
       if (config.soundOnTick === 'second') {
-        this.audio.playSnap();
+        // Only play snap during the final 10 seconds
+        if (this.phaseManager.remainingSeconds <= 10) {
+          this.audio.playSnap();
+        }
       } else if (config.soundOnTick === 'minute' && minuteChanged) {
         this.audio.playClick();
       }
