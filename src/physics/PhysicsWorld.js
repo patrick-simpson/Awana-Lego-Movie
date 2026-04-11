@@ -4,7 +4,6 @@ import * as Matter from 'matter-js';
 export class PhysicsWorld {
   constructor() {
     this.engine = Matter.Engine.create();
-    // Disable sleeping to ensure bricks always react to physics
     this.engine.enableSleeping = false;
     this.engine.gravity.y = 1.5;
 
@@ -23,26 +22,25 @@ export class PhysicsWorld {
 
     // Always create the bottom wall
     this.walls.bottom = Matter.Bodies.rectangle(
-      width / 2, height + 25, width + 200, 50,
+      width / 2, height + 50, width * 2, 100,
       { isStatic: true, label: 'wall-bottom' }
     );
     Matter.Composite.add(this.engine.world, this.walls.bottom);
 
     // Create side and top walls (initially not added to world)
     this.walls.left = Matter.Bodies.rectangle(
-      -25, height / 2, 50, height + 200,
+      -50, height / 2, 100, height * 2,
       { isStatic: true, label: 'wall-left' }
     );
     this.walls.right = Matter.Bodies.rectangle(
-      width + 25, height / 2, 50, height + 200,
+      width + 50, height / 2, 100, height * 2,
       { isStatic: true, label: 'wall-right' }
     );
     this.walls.top = Matter.Bodies.rectangle(
-      width / 2, -25, width + 200, 50,
+      width / 2, -50, width * 2, 100,
       { isStatic: true, label: 'wall-top' }
     );
 
-    // Re-add side walls if they were active
     if (this.sideWallsActive) {
       this.addSideWalls();
     }
@@ -78,10 +76,10 @@ export class PhysicsWorld {
   }
 
   update(delta) {
-    // Ensure delta is a valid number and within reasonable bounds
-    const d = (typeof delta === 'number' && !isNaN(delta)) ? delta : 16.6;
-    const clamped = Math.max(0, Math.min(d, 33));
-    Matter.Engine.update(this.engine, clamped);
+    // Robust physics update using the provided delta
+    // Standard delta is ~16.6ms at 60fps
+    const step = delta > 0 && delta < 100 ? delta : 16.666;
+    Matter.Engine.update(this.engine, step);
   }
 
   addBody(body) {
