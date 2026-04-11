@@ -224,6 +224,42 @@ export class App {
 
     // Draw falling bricks
     this.renderer.drawAll(ctx, this.composer.fallingBricks, this.composer.brickSize, config.glowIntensity);
+
+    // Draw Master Builder Sparks
+    this.drawParticles(ctx);
+  }
+
+  drawParticles(ctx) {
+    for (const p of this.particles) {
+      ctx.globalAlpha = p.life;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x - p.vx * 2, p.y - p.vy * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1.0;
+  }
+
+  emitSparks() {
+    const colors = ['#00FFFF', '#FFD700', '#FFFFFF']; // Cyan, Gold, White
+    const centerX = this.canvas.width / 2;
+    const centerY = this.canvas.height / 2;
+
+    for (let i = 0; i < 15; i++) {
+      if (this.particles.length >= this.maxParticles) return;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 5 + Math.random() * 15;
+      this.particles.push({
+        x: centerX + (Math.random() - 0.5) * 400,
+        y: centerY + (Math.random() - 0.5) * 200,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1.0,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
   }
 
   updateDebug() {

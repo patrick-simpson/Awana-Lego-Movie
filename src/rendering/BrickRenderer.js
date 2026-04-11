@@ -35,7 +35,7 @@ export class BrickRenderer {
     ctx.fillRect(-half, -half, s, s);
 
     // Top bevel (lighter)
-    ctx.fillStyle = lighten(color, 40);
+    ctx.fillStyle = lighten(color, 50);
     ctx.beginPath();
     ctx.moveTo(-half, -half);
     ctx.lineTo(half, -half);
@@ -45,7 +45,7 @@ export class BrickRenderer {
     ctx.fill();
 
     // Left bevel (slightly lighter)
-    ctx.fillStyle = lighten(color, 20);
+    ctx.fillStyle = lighten(color, 25);
     ctx.beginPath();
     ctx.moveTo(-half, -half);
     ctx.lineTo(-half, half);
@@ -55,7 +55,7 @@ export class BrickRenderer {
     ctx.fill();
 
     // Bottom bevel (darker)
-    ctx.fillStyle = darken(color, 40);
+    ctx.fillStyle = darken(color, 50);
     ctx.beginPath();
     ctx.moveTo(-half, half);
     ctx.lineTo(half, half);
@@ -65,7 +65,7 @@ export class BrickRenderer {
     ctx.fill();
 
     // Right bevel (darker)
-    ctx.fillStyle = darken(color, 20);
+    ctx.fillStyle = darken(color, 30);
     ctx.beginPath();
     ctx.moveTo(half, -half);
     ctx.lineTo(half, half);
@@ -75,20 +75,20 @@ export class BrickRenderer {
     ctx.fill();
 
     // Stud (circular bump on top center) - the signature look
-    const studRadius = s * 0.18;
+    const studRadius = s * 0.22;
     ctx.beginPath();
-    ctx.arc(0, -s * 0.05, studRadius, 0, Math.PI * 2);
-    ctx.fillStyle = lighten(color, 15);
+    ctx.arc(0, 0, studRadius, 0, Math.PI * 2);
+    ctx.fillStyle = lighten(color, 20);
     ctx.fill();
-    ctx.strokeStyle = darken(color, 25);
-    ctx.lineWidth = Math.max(1, s * 0.04);
+    ctx.strokeStyle = darken(color, 30);
+    ctx.lineWidth = Math.max(1, s * 0.05);
     ctx.stroke();
 
     // Stud highlight (small white-ish arc on top-left of stud)
     ctx.beginPath();
-    ctx.arc(-studRadius * 0.3, -s * 0.05 - studRadius * 0.3, studRadius * 0.35, 0, Math.PI * 2);
-    ctx.fillStyle = lighten(color, 60);
-    ctx.globalAlpha = 0.5;
+    ctx.arc(-studRadius * 0.35, -studRadius * 0.35, studRadius * 0.4, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.globalAlpha = 0.4;
     ctx.fill();
     ctx.globalAlpha = 1.0;
 
