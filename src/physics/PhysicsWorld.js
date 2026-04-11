@@ -4,7 +4,7 @@ import Matter from 'matter-js';
 export class PhysicsWorld {
   constructor() {
     this.engine = Matter.Engine.create({
-      enableSleeping: true,
+      enableSleeping: false,
     });
     this.engine.gravity.y = 1.5;
 
