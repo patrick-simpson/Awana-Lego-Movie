@@ -1,4 +1,4 @@
-import Matter from 'matter-js';
+import * as Matter from 'matter-js';
 import { getDigitGrid, getCharWidth, computeLayoutWidth, getCharColumnOffset, DIGIT_HEIGHT } from '../digits.js';
 import { BRICK_COLORS, GLOW_COLORS } from '../constants.js';
 

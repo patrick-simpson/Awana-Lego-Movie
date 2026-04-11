@@ -30,7 +30,7 @@ export class App {
     this.crt = new CRTTransition(this.canvas, this.ctx, this.videoEl, this.audio);
 
     // Frame tracking
-    this.lastFrame = 0;
+    this.lastFrame = null;
     this.frameCount = 0;
     this.fpsTime = 0;
     this.fps = 0;
@@ -89,14 +89,19 @@ export class App {
     this.physics.setGravity(config.gravity.x, config.gravity.y);
 
     // Start the render loop
-    this.lastFrame = performance.now();
-    this.fpsTime = this.lastFrame;
     requestAnimationFrame((t) => this.loop(t));
   }
 
   loop(now) {
     // Stop loop if video is playing
     if (this.phaseManager.phase === PHASES.PLAYING) return;
+
+    if (this.lastFrame === null) {
+      this.lastFrame = now;
+      this.fpsTime = now;
+      requestAnimationFrame((t) => this.loop(t));
+      return;
+    }
 
     const delta = now - this.lastFrame;
     this.lastFrame = now;
@@ -154,7 +159,6 @@ export class App {
 
     // Handle FINALE transition
     if (this.phaseManager.phase === PHASES.FINALE) {
-      requestAnimationFrame((t) => this.loop(t));
       return;
     }
 

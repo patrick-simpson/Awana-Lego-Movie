@@ -1,11 +1,11 @@
-import Matter from 'matter-js';
+import * as Matter from 'matter-js';
 
 // Manages the Matter.js engine, walls, and gravity
 export class PhysicsWorld {
   constructor() {
-    this.engine = Matter.Engine.create({
-      enableSleeping: false,
-    });
+    this.engine = Matter.Engine.create();
+    // Disable sleeping to ensure bricks always react to physics
+    this.engine.enableSleeping = false;
     this.engine.gravity.y = 1.5;
 
     this.walls = {};
@@ -78,8 +78,9 @@ export class PhysicsWorld {
   }
 
   update(delta) {
-    // Clamp delta to prevent physics explosions after tab switch
-    const clamped = Math.min(delta, 32);
+    // Ensure delta is a valid number and within reasonable bounds
+    const d = (typeof delta === 'number' && !isNaN(delta)) ? delta : 16.6;
+    const clamped = Math.max(0, Math.min(d, 33));
     Matter.Engine.update(this.engine, clamped);
   }
 
