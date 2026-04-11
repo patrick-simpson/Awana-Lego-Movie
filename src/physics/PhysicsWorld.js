@@ -6,6 +6,11 @@ export class PhysicsWorld {
     this.engine = Matter.Engine.create();
     this.engine.enableSleeping = false;
     this.engine.gravity.y = 1.5;
+    
+    // Performance optimizations for high body counts
+    this.engine.positionIterations = 4;
+    this.engine.velocityIterations = 4;
+    this.engine.constraintIterations = 2;
 
     this.walls = {};
     this.sideWallsActive = false;

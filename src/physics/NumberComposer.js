@@ -45,17 +45,18 @@ export class NumberComposer {
             brick.isSleeping = false; // Force wake up
             
             // "Push forward" effect: 
-            // 1. Move them slightly away from the plane of new bricks
+            // 1. Shift them significantly on the Y axis and slightly on X 
+            //    to immediately clear the static number's collision space.
             Matter.Body.translate(brick, { 
-              x: (Math.random() - 0.5) * 10, 
-              y: (Math.random() - 0.5) * 10 
+              x: (Math.random() - 0.5) * 5, 
+              y: this.brickSize * 1.5 // Move down significantly to clear path
             });
 
-            // 2. Apply an initial outward "pop" force so they clear the new bricks
-            const forceMagnitude = 0.005 * brick.mass;
+            // 2. Apply a cleaner outward force
+            const forceMagnitude = 0.002 * brick.mass;
             Matter.Body.applyForce(brick, brick.position, {
               x: (Math.random() - 0.5) * forceMagnitude,
-              y: -forceMagnitude * 0.2 // Slight upward pop
+              y: forceMagnitude 
             });
 
             this.applyDestructionForce(brick, phaseConfig);

@@ -28,8 +28,8 @@ export const GLOW_COLORS = [
 ];
 
 // Physics garbage collection
-export const MAX_FALLING_BRICKS = 200;
-export const GC_INTERVAL_MS = 500;
+export const MAX_FALLING_BRICKS = 120;
+export const GC_INTERVAL_MS = 200;
 export const GC_MARGIN_PX = 200;
 export const SLEEP_REMOVAL_AGE_MS = 5000;
 
