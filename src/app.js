@@ -16,6 +16,7 @@ export class App {
     this.videoEl = document.getElementById('movie');
     this.startScreen = document.getElementById('start-screen');
     this.debugOverlay = document.getElementById('debug-overlay');
+    this.fitBtn = document.getElementById('fit-btn');
 
     this.debug = options.debug || false;
     this.speedMultiplier = options.speed || 1;
@@ -58,6 +59,12 @@ export class App {
 
     // Handle mouse movement for player controls
     window.addEventListener('mousemove', () => this.handleMouseMove());
+  }
+
+  toggleFit() {
+    if (this.videoEl) {
+      this.videoEl.classList.toggle('fit-cover');
+    }
   }
 
   handleMouseMove() {
@@ -162,6 +169,7 @@ export class App {
 
       if (this.crt.done) {
         this.phaseManager.phase = PHASES.PLAYING;
+        if (this.fitBtn) this.fitBtn.style.display = 'block';
         return;
       }
 

@@ -122,3 +122,29 @@ html, body {
 #skip-btn:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+
+/* Fit to Frame Toggle Button */
+#fit-btn {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 100;
+  display: none; /* Only show during playback */
+  transition: background 0.2s;
+}
+
+#fit-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Video Fit Modes */
+#movie.fit-cover {
+  object-fit: cover;
+}

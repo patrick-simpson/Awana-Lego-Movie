@@ -25,3 +25,9 @@ skipBtn.addEventListener('click', () => {
     app.phaseManager.skip();
   }
 });
+
+// Wire up fit button
+const fitBtn = document.getElementById('fit-btn');
+fitBtn.addEventListener('click', () => {
+  app.toggleFit();
+});
