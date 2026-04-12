@@ -126,18 +126,21 @@ html, body {
 /* Fit to Frame Toggle Button */
 #fit-btn {
   position: fixed;
-  bottom: 10px;
+  top: 10px;
   right: 10px;
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: bold;
   color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
   cursor: pointer;
   z-index: 100;
   display: none; /* Only show during playback */
-  transition: background 0.2s;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 #fit-btn:hover {
