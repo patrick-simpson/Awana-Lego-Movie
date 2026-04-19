@@ -16,7 +16,7 @@ To check if you already have it, open a terminal and type `node --version`. If y
 
 ### Step 2: Add Your Movie
 
-Place your movie file in the **`public/`** folder and name it **`movie.mp4`**.
+Download the movie file from **[Google Drive](https://drive.google.com/file/d/1rVn24L4qok_v2KBIp74TaSkbkIQ_sNxn/view?usp=drivesdk)**, then place it in the **`public/`** folder and name it **`movie.mp4`**.
 
 ```
 Awana-Lego-Movie/
