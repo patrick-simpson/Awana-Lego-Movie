@@ -2,3 +2,6 @@ node_modules/
 dist/
 public/movie.mp4
 .DS_Store
+
+# Claude Code local settings (may hold secrets from approved commands)
+.claude/settings.local.json
